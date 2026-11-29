@@ -1,0 +1,33 @@
+name: Downstream Probe
+
+on:
+  workflow_run:
+    workflows: [Origin Probe]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    env:
+      DOWNSTREAM_ACTOR: ${{ github.actor }}
+      DOWNSTREAM_TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+      EVENT_SENDER: ${{ github.event.sender.login }}
+      UPSTREAM_ACTOR: ${{ github.event.workflow_run.actor.login }}
+      UPSTREAM_TRIGGERING_ACTOR: ${{ github.event.workflow_run.triggering_actor.login }}
+      UPSTREAM_HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+      UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+      UPSTREAM_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - name: Print actor fields
+        run: |
+          printf 'downstream_actor=%s\n' "$DOWNSTREAM_ACTOR"
+          printf 'downstream_triggering_actor=%s\n' "$DOWNSTREAM_TRIGGERING_ACTOR"
+          printf 'event_sender=%s\n' "$EVENT_SENDER"
+          printf 'upstream_actor=%s\n' "$UPSTREAM_ACTOR"
+          printf 'upstream_triggering_actor=%s\n' "$UPSTREAM_TRIGGERING_ACTOR"
+          printf 'upstream_head_repository=%s\n' "$UPSTREAM_HEAD_REPOSITORY"
+          printf 'upstream_run_id=%s\n' "$UPSTREAM_RUN_ID"
+          printf 'upstream_attempt=%s\n' "$UPSTREAM_ATTEMPT"

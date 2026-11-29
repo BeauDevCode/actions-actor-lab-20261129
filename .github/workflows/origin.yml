@@ -1,0 +1,22 @@
+name: Origin Probe
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [bot_origin_probe]
+
+permissions:
+  contents: write
+
+jobs:
+  origin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a bot-origin run
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh api -X POST "repos/$GH_REPO/dispatches" -f event_type=bot_origin_probe
+      - name: Complete probe
+        run: 'true'

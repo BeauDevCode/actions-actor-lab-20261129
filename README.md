@@ -1,0 +1,5 @@
+# GitHub Actions actor event lab
+
+This repository records the actor fields GitHub provides to a downstream `workflow_run` workflow. It contains no secrets, product source, or security payload. Its jobs use only shell commands and the GitHub CLI included on the hosted runner; no action or package is downloaded by the workflow.
+
+Run **Origin Probe** manually. That run creates one `repository_dispatch` event with its job token. The resulting **Origin Probe** run is attributed to the GitHub Actions bot. **Downstream Probe** prints the actor fields for both completions. Re-running the bot-origin run as the repository owner tests whether the downstream workflow actor differs from the upstream run actor.
