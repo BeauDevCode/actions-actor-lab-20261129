@@ -10,14 +10,14 @@ on:
   pull_request:
     types: [opened, synchronize]
   issue_comment:
-    types: [created]
+    types: [created, edited]
 permissions:
   actions: write
   contents: read
 
 jobs:
   origin:
-    if: github.event_name != 'issue_comment' || (github.actor == 'chatgpt-codex-connector[bot]' && github.event.issue.number == 1 && github.event.comment.body == 'ACTOR_PROBE_20261129')
+    if: github.event_name != 'issue_comment' || (github.actor == 'chatgpt-codex-connector[bot]' && github.event.issue.number == 2 && contains(github.event.comment.body, 'codex-pull-request-review-summary'))
     runs-on: ubuntu-latest
     steps:
       - name: Create a bot-origin run
