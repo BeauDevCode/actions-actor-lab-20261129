@@ -1,0 +1,1 @@
+Harmless actor identity probe. No secrets or dependencies.
