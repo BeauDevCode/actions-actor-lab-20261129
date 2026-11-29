@@ -23,6 +23,7 @@ jobs:
     steps:
       - name: Print actor fields
         run: |
+          printf '::notice title=Actor fields::downstream=%s; upstream=%s; sender=%s; upstream_id=%s; attempt=%s\n' "$DOWNSTREAM_ACTOR" "$UPSTREAM_ACTOR" "$EVENT_SENDER" "$UPSTREAM_RUN_ID" "$UPSTREAM_ATTEMPT"
           printf 'downstream_actor=%s\n' "$DOWNSTREAM_ACTOR"
           printf 'downstream_triggering_actor=%s\n' "$DOWNSTREAM_TRIGGERING_ACTOR"
           printf 'event_sender=%s\n' "$EVENT_SENDER"
